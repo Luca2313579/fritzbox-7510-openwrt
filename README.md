@@ -24,7 +24,7 @@ Ein einzelner Download durch die Box lief mit rund 7,5 MBit/s. Ob da die Box, da
 
 ## Vorher lesen
 
-- Das Ganze ist frisch (30.12.2026) und ein Langzeittest fehlt noch. In der ersten Fassung ist das WLAN nach gut 13 Minuten abgestürzt, siehe [TECHNIK.md](TECHNIK.md). Mit der jetzigen lief es bisher 39 Minuten durch, auch unter Last.
+- Das Ganze ist frisch (30.12.2026). In der ersten Fassung ist das WLAN nach gut 13 Minuten abgestürzt, siehe [TECHNIK.md](TECHNIK.md). Die jetzige lief eine Nacht lang knapp vier Stunden am Stück ohne Aussetzer, mit einem großen Download alle 15 Minuten. Wie es nach Tagen oder Wochen aussieht, weiß ich noch nicht.
 - **FRITZ!OS wird bei der festen Installation überschrieben**, die Einstellungen der 7510 sind danach weg. Der Bootloader bleibt, wie er ist.
 - Zurück soll es mit dem [Recovery-Programm von AVM](https://download.avm.de/fritzbox/fritzbox-7510/deutschland/recover/) gehen. Ich habe es heruntergeladen, aber noch nie gebraucht und deshalb auch nicht getestet.
 - Nur für die 7510. Eine 7530 oder 7520 hat einen anderen Chip.
