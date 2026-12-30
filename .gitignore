@@ -1,0 +1,13 @@
+# Images und Dateien von AVM oder aus der eigenen Box gehören nicht ins Repo
+*.itb
+*.bin
+*.b[0-9][0-9]
+*.mdt
+*.flist
+*.ipq5018
+*.image
+*.exe
+*.tgz
+*.log
+avm-wlan/
+__pycache__/
