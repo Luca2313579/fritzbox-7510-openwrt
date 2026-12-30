@@ -58,7 +58,18 @@ fatal error received: err_smem_ver.2.1: platform.c:738 Assertion 0 failed
 
 Das passierte in Dauerschleife. Im Gerätebaum von FRITZ!OS stand dann der Unterschied: AVM legt die Board-Daten auf `0x4ba00000`. Im Patch stand `0x4c400000`, das kommt von der FRITZ!Box 4050 mit ihren zwei Funkmodulen.
 
-Ich habe die Adresse geändert und im selben Schritt AVMs Firmware genommen (`WLAN.HK.2.12-01460` statt `WLAN.HK.2.6.0.1-01300` aus OpenWrt). Damit lief es sofort. Welche der beiden Änderungen nötig war, weiß ich nicht. Wer es mit der neuen Adresse und der Firmware aus OpenWrt probiert, darf mir gern schreiben: Wenn das geht, bräuchte man von AVM nur noch die Board-Daten.
+Mit der richtigen Adresse startet die Firmware aus OpenWrt (`WLAN.HK.2.6.0.1-01300`) und das WLAN läuft.
+
+### AVMs Firmware lief nur 13 Minuten
+
+Ich hatte zuerst zwei Sachen auf einmal geändert: die Adresse und die Firmware, nämlich die aus FRITZ!OS (`WLAN.HK.2.12-01460`). Das sah gut aus, bis das WLAN nach gut 13 Minuten weg war. Die Box lief weiter und war am Kabel erreichbar, nur der Funk war tot:
+
+```
+watchdog received: err_smem_ver.2.1
+cmnos_assert.c:246 PHY0 M3
+```
+
+Beim zweiten Mal hatte ich das Protokoll, wieder nach etwa derselben Zeit. Zurück auf die Firmware aus OpenWrt, und seitdem ist Ruhe. Warum die von AVM hier abbricht, weiß ich nicht. Für das WLAN braucht man von AVM also nur die Board-Daten.
 
 Nach einem Absturz ließ sich der Treiber bei mir nicht neu laden (`wcss_reset failed`). Da half nur ein Neustart.
 

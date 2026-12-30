@@ -24,6 +24,7 @@ Ein einzelner Download durch die Box lief mit rund 7,5 MBit/s. Ob da die Box, da
 
 ## Vorher lesen
 
+- Das Ganze ist frisch (30.12.2026) und ein Langzeittest fehlt noch. In der ersten Fassung ist das WLAN nach gut 13 Minuten abgestürzt, siehe [TECHNIK.md](TECHNIK.md). Mit der jetzigen lief es bisher 39 Minuten durch, auch unter Last.
 - **FRITZ!OS wird bei der festen Installation überschrieben**, die Einstellungen der 7510 sind danach weg. Der Bootloader bleibt, wie er ist.
 - Zurück soll es mit dem [Recovery-Programm von AVM](https://download.avm.de/fritzbox/fritzbox-7510/deutschland/recover/) gehen. Ich habe es heruntergeladen, aber noch nie gebraucht und deshalb auch nicht getestet.
 - Nur für die 7510. Eine 7530 oder 7520 hat einen anderen Chip.
@@ -38,7 +39,7 @@ Man kann alles erst im Arbeitsspeicher testen. Solange du nichts installierst, r
 
 ## Warum hier kein fertiges Image liegt
 
-Das WLAN läuft bei mir mit der Firmware und den Board-Daten aus FRITZ!OS. Die gehören AVM bzw. Qualcomm, deshalb lade ich sie nicht hoch. Auf deiner Box sind sie sowieso drauf, und `scripts/avm-firmware-holen.sh` kopiert sie von dort.
+Das WLAN braucht die Board-Daten aus FRITZ!OS, also die Einstellungen für genau diese Hardware. Die gehören AVM bzw. Qualcomm, deshalb lade ich sie nicht hoch. Auf deiner Box sind sie sowieso drauf, und `scripts/board-daten-holen.sh` kopiert sie von dort.
 
 ## Dateien
 
@@ -46,9 +47,10 @@ Das WLAN läuft bei mir mit der Firmware und den Board-Daten aus FRITZ!OS. Die g
 |---|---|
 | `patches/fritzbox-7510.patch` | Unterstützung für die 7510, passt auf OpenWrt `main` vom 29.12.2026 (`218fac3`) |
 | `scripts/ram_laden.py` | lädt ein Image über das LAN-Kabel in den Arbeitsspeicher |
-| `scripts/avm-firmware-holen.sh` | kopiert die WLAN-Firmware aus FRITZ!OS (läuft auf der Box) |
+| `scripts/board-daten-holen.sh` | kopiert die Board-Daten aus FRITZ!OS (läuft auf der Box) |
 | `scripts/board2_bauen.py` | wandelt AVMs Board-Daten in das Format um, das der Treiber erwartet |
 | `scripts/repeater-einrichten.sh` | richtet WLAN-Empfang und Weitergabe ein (läuft auf der Box) |
+| `scripts/funkwaechter.sh` | startet die Box neu, wenn das WLAN hängen bleibt, und hebt das Protokoll auf |
 
 ## Dank und Lizenz
 

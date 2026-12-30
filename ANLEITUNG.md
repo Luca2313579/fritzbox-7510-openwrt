@@ -11,7 +11,7 @@ Du brauchst:
 
 ## 1. Erstes Image bauen
 
-Beim ersten Mal fehlen noch die WLAN-Daten von AVM. Eine leere Datei hält so lange den Platz frei.
+Beim ersten Mal fehlen noch die Board-Daten von AVM. Eine leere Datei hält so lange den Platz frei.
 
 ```bash
 git clone https://github.com/openwrt/openwrt.git
@@ -67,14 +67,14 @@ Das Testsystem verteilt am Kabel selbst Adressen. Kann sein, dass dein PC desweg
 
 Bei jedem Start aus dem Arbeitsspeicher hat die Box einen neuen SSH-Schlüssel und `ssh` beschwert sich. `ssh-keygen -R 192.168.1.1` hilft.
 
-## 3. WLAN-Dateien von der Box holen
+## 3. Board-Daten von der Box holen
 
 Das geht nur, solange FRITZ!OS noch installiert ist.
 
 ```bash
-scp -O scripts/avm-firmware-holen.sh root@192.168.1.1:/tmp/
-ssh root@192.168.1.1 sh /tmp/avm-firmware-holen.sh
-scp -O -r root@192.168.1.1:/tmp/avm-wlan .
+scp -O scripts/board-daten-holen.sh root@192.168.1.1:/tmp/
+ssh root@192.168.1.1 sh /tmp/board-daten-holen.sh
+scp -O root@192.168.1.1:/tmp/bdwlan_HW271_1.b23 .
 ```
 
 Und gleich noch den Flash sichern. In der PowerShell macht `>` Binärdateien kaputt, nimm dafür Git Bash oder Linux:
@@ -87,21 +87,18 @@ Zusammen sind das 128 MB. Heb die Dateien gut auf und gib sie nicht weiter: In `
 
 ## 4. Zweites Image bauen
 
-Diesmal mit den richtigen WLAN-Dateien, im OpenWrt-Ordner:
+Diesmal mit den richtigen Board-Daten, im OpenWrt-Ordner:
 
 ```bash
 python3 /pfad/zu/fritzbox-7510-openwrt/scripts/board2_bauen.py \
-  avm-wlan/bdwlan_HW271_1.b23 \
+  bdwlan_HW271_1.b23 \
   package/firmware/ipq-wifi/files/board-avm_fritzbox-7510.ipq5018
-
-mkdir -p files/lib/firmware/ath11k/IPQ5018/hw1.0
-cp avm-wlan/q6_fw.* avm-wlan/m3_fw.* files/lib/firmware/ath11k/IPQ5018/hw1.0/
 
 make package/firmware/ipq-wifi/clean
 make -j$(nproc)
 ```
 
-Was unter `files/` liegt, landet im Image und ersetzt die Dateien aus den Paketen. Die fertigen Images enthalten jetzt Dateien von AVM, also bitte nicht veröffentlichen.
+Die fertigen Images enthalten jetzt Daten von AVM, also bitte nicht veröffentlichen.
 
 ## 5. WLAN testen
 
@@ -133,6 +130,13 @@ sysupgrade -n /tmp/fest.bin     # installiert
 
 Dann noch einmal anmelden, mit `passwd` ein Kennwort setzen und `repeater-einrichten.sh` wie in Schritt 5 ausführen. Danach kann die 7510 an den Switch.
 
+Wenn die Box irgendwo steht, wo du nicht jedes Mal hinlaufen willst, nimm noch den Wächter dazu. Er prüft alle fünf Sekunden den Router. Bleibt der weg, startet er erst das WLAN und dann die Box neu. Das Protokoll dazu liegt in `/etc/funkwaechter`.
+
+```bash
+scp -O scripts/funkwaechter.sh root@192.168.1.1:/usr/sbin/funkwaechter
+ssh root@192.168.1.1 sh /usr/sbin/funkwaechter einrichten
+```
+
 Den Kabelanschluss am PC stellst du so zurück:
 
 ```powershell
@@ -160,4 +164,4 @@ Das [Recovery-Programm für die 7510](https://download.avm.de/fritzbox/fritzbox-
 
 **`4-Way Handshake failed`.** Falsches WLAN-Kennwort.
 
-**`err_smem_ver.2.1` im Kernel-Log.** Die WLAN-Firmware stürzt ab. Prüf, ob die Dateien von AVM drin sind.
+**`err_smem_ver.2.1` im Kernel-Log.** Die WLAN-Firmware stürzt ab. Prüf, ob in `/proc/device-tree/soc@0/wifi@c000000/qcom,bdf-addr` wirklich `4ba00000` steht und ob du die Firmware aus OpenWrt benutzt. Die von AVM hält hier nicht durch.
